@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Welcome to Toll Admin Panel</h2>
+    <div class="button-group">
+        <a href="{{ url_for('toll.auth.register_admin') }}" class="btn">Register</a>
+        <a href="{{ url_for('toll.auth.login_admin') }}" class="btn">Login</a>
+    </div>
+
+    <hr>
+
+    <h3>Process Video</h3>
+    <div class="button-group">
+        <a href="{{ url_for('toll.camera.live_camera') }}" class="btn">Use Webcam/Droidcam</a>
+       <form action="{{ url_for('toll.camera.upload_media') }}" method="POST" enctype="multipart/form-data" style="display:inline;">
+    <input type="file" name="media" accept="video/*,image/*" required>
+    <button type="submit" class="btn">Upload Media</button>
+</form>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <h2>Welcome, {{ username }} 👋</h2>
+  <p>This is the Toll Booth Admin Dashboard.</p>
+  <input type="text" id="cameraSource"
+       placeholder="Camera Source (0 or DroidCam URL)">
+<button onclick="startCamera()">Start Camera</button>
+
+<img id="videoFeed" width="800">
+<script>
+function startCamera() {
+  const source = document.getElementById("cameraSource").value || "0";
+  document.getElementById("videoFeed").src =
+    `/camera/live?source=${encodeURIComponent(source)}`;
+}
+</script>
+
+  <a href="{{ url_for('toll.auth.logout_admin') }}" class="btn">Logout</a>
+{% endblock %}

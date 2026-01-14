@@ -1,0 +1,11 @@
+To activate virtual environment
+       --> venv/Scripts/activate 
+
+If above command fails then run
+ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+for user application (run in project folder)
+       --> flask --app user.app run
+
+for ml  application (inside project folder)
+       --> flask --app toll.app run

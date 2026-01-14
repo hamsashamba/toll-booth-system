@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Report Theft{% endblock %}
+
+{% block content %}
+  <h1>Report Vehicle Theft</h1>
+
+  <!-- Search form -->
+  <form method="POST">
+    <input type="text" name="vehicle_number" placeholder="Enter Vehicle Number" required>
+    <button type="submit" name="action" value="search">Search</button>
+  </form>
+
+  {% if vehicle %}
+    <h2>Vehicle Details</h2>
+    <p><strong>Owner:</strong> {{ vehicle.owner_name }}</p>
+    <p><strong>Vehicle Number:</strong> {{ vehicle.vehicle_number }}</p>
+    <p><strong>Type:</strong> {{ vehicle.vehicle_type }}</p>
+    <p><strong>Stolen Status:</strong> 
+       {% if vehicle.is_stolen %} 🚨 Already Reported {% else %} ✅ Not Reported {% endif %}
+    </p>
+
+    {% if not vehicle.is_stolen %}
+      <!-- Theft report form -->
+      <form method="POST">
+        <input type="hidden" name="vehicle_number" value="{{ vehicle.vehicle_number }}">
+        <button type="submit" name="action" value="report">Report Theft</button>
+      </form>
+    {% endif %}
+  {% endif %}
+
+  {% if message %}
+    <p class="success">{{ message }}</p>
+  {% endif %}
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+{% endblock %}

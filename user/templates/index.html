@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANPR Toll Booth System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to ANPR Toll Booth</h1>
+    <p>Select an option below:</p>
+    <div class="links">
+      <a href="{{ url_for('user.register') }}" class="btn">Register Vehicle</a>
+      <a href="{{ url_for('user.complaint') }}" class="btn">Report Theft</a>
+      <a href="{{ url_for('user.recharge') }}" class="btn">Recharge Toll Card</a>
+    </div>
+  </div>
+</body>
+</html>
